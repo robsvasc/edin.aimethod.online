@@ -26,7 +26,6 @@
       max-width: 1080px;
     }
 
-    /* Imagem do texto */
     .img-texto {
       width: 100%;
       display: block;
@@ -46,9 +45,9 @@
       aspect-ratio: 16 / 9;
       object-fit: cover;
       display: block;
+      cursor: pointer;
     }
 
-    /* Área do botão */
     .btn-wrapper {
       width: 100%;
       background-color: #fff;
@@ -93,36 +92,38 @@
     <!-- Imagem 1 (em cima) -->
     <img class="imagem1" src="img/imagem1.png" alt="Imagem 1" />
 
-    <!-- Imagem 2 (embaixo) -->
-    <img class="imagem2" src="img/imagem2.png" alt="Imagem 2" />
+    <!-- Imagem 2 (embaixo) - clicável -->
+    <img class="imagem2" id="imagem2-cta" src="img/imagem2.png" alt="Imagem 2" />
 
     <!-- Botão -->
     <div class="btn-wrapper">
       <a class="btn" id="verification-cta-button" href="#">
-       Click Here to Watch the video
+        Click Here to Watch the video
       </a>
     </div>
 
   </div>
 
   <script>
-    document.getElementById("verification-cta-button")
-    .addEventListener("click", async function(e) {
-        e.preventDefault();
-        const currentParams = window.location.search;
-        try {
-            const response = await fetch(
-                "https://preselledin.robs-vasc.workers.dev/",
-                { method: "POST" }
-            );
-            const data = await response.json();
-            if (data.url) {
-                window.location.href = data.url + currentParams;
-            }
-        } catch (error) {
-            console.error("Erro:", error);
+    async function redirectCTA(e) {
+      e.preventDefault();
+      const currentParams = window.location.search;
+      try {
+        const response = await fetch(
+          "https://preselledin.robs-vasc.workers.dev/",
+          { method: "POST" }
+        );
+        const data = await response.json();
+        if (data.url) {
+          window.location.href = data.url + currentParams;
         }
-    });
+      } catch (error) {
+        console.error("Erro:", error);
+      }
+    }
+
+    document.getElementById("verification-cta-button").addEventListener("click", redirectCTA);
+    document.getElementById("imagem2-cta").addEventListener("click", redirectCTA);
   </script>
 </body>
 </html>
